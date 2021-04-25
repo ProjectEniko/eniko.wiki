@@ -1,0 +1,8 @@
+_A library containing common object definitions_
+
+## Object Summary ##
+|Type|Name|Description|Details|
+|:---|:---|:----------|:------|
+|enum|ConsequenceType|Declares whether a consequence should be considered as private to the creator of public.|0 = Public<br>1 = Private|
+|struct|ConsequenceVersion|An object to contain all details of a particular version of a consequence.|_**string**_ _title_ - The title of the consequence<br>_**string** content_ - The content of the consequence<br>_**address[]** pendingApprovers_ - An array of pending approvers of the version<br>_**mapping (address => bytes32)** encryptedKeys_ - A mapping of encrypted keys which pending approvers can use to read the consequence if it is encrypted (only relevant for private consequences)<br>_**address** author_ - The author who submitted the version<br>_**uint** originalApproverCount_ - The number of approvers originally set<br>_**bool** rejected_ - Flag set if the version has been rejected|
+|struct|VoterDetails|An object containing the details of a particular voter or vote option for a particular ballot.|_**address** choice_ - The address which this voter has voted for (could be a vote option or another voter)<br>_**address[]** followers_ - An array of other voters who have voted for this voter or vote option, i.e. they have delegated their vote to this voter or vote option<br>_**bytes32** title_ - Only used for vote options, this defines the title of the vote option<br>_**bool** exists_ - A boolean flag, usually set to true<br>_**uint** voteCount_ - The number of voters who have voted for this voter or vote option<br>_**bool** tookAction_ - set to true when the voter has voted|
