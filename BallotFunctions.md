@@ -1,6 +1,7 @@
 _A contract used to create, amend, read and vote on ballots_
 
 ## Method Summary ##
+_Inherits [EnikoApp](https://github.com/ProjectEniko/eniko/wiki/EnikoApp).
 
 ### Constructor
 
