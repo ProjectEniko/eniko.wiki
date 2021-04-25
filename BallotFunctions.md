@@ -110,52 +110,52 @@ _A contract used to create, amend, read and vote on ballots_
 
 ### Internal Functions
 
-### `checkIfDescendant(address ballot_, address parent_, address descendant_) → bool result_` (internal)
+#### `checkIfDescendant(address ballot_, address parent_, address descendant_) → bool result_` (internal)
 
 
 
 
 
-### `addConsequenceDescendantsToVoteTree(contract Ballot ballot_, address consequence_)` (internal)
+#### `addConsequenceDescendantsToVoteTree(contract Ballot ballot_, address consequence_)` (internal)
 
 
 
 
 
-### `addVoterToBallot(contract Ballot ballot_, address consequence_, bytes32 title_, address[] followers_, address choice_, bool exists_, uint256 voteCount_, bool tookAction_)` (internal)
+#### `addVoterToBallot(contract Ballot ballot_, address consequence_, bytes32 title_, address[] followers_, address choice_, bool exists_, uint256 voteCount_, bool tookAction_)` (internal)
 
 
 
 
 
-### `countVotes(contract Ballot ballot_)` (internal)
+#### `countVotes(contract Ballot ballot_)` (internal)
 
 
 
 
 
-### `countOptionVotes(contract Ballot ballot_, address option_) → uint256 count_` (internal)
+#### `countOptionVotes(contract Ballot ballot_, address option_) → uint256 count_` (internal)
 
 
 
 
 
-### `getWinner(contract Ballot ballot_) → address winner_` (internal)
+#### `getWinner(contract Ballot ballot_) → address winner_` (internal)
 
 
 
 
 
-### `closeBallot(contract Ballot ballot_)` (internal)
+#### `closeBallot(contract Ballot ballot_)` (internal)
 
 
 
 
 
-### `getConsequenceFunctionsApp() → contract ConsequenceFunctions app_` (internal)
+#### `getConsequenceFunctionsApp() → contract ConsequenceFunctions app_` (internal)
 
 
 
 
 
-### `getBallotListApp() → contract BallotList app_` (internal)
+#### `getBallotListApp() → contract BallotList app_` (internal)
