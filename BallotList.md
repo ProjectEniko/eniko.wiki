@@ -9,7 +9,7 @@ _A contract containing an array of all ballots of Eniko_
 
 
 ### Modifiers
-
+_Inherits [EnikoApp](https://github.com/ProjectEniko/eniko/wiki/EnikoApp)._
 
 #### `ballotFunctionsOnly()`
 _Restricts access to the [BallotFunctions](https://github.com/ProjectEniko/eniko/wiki/BallotFunctions) Eniko App_
