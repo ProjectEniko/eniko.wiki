@@ -21,7 +21,7 @@ _A contract defining a specific ballot of Eniko_
 
 
 #### `limitedAccess()`
-_Restricts access to the BallotFunctions and BallotDeployer Eniko Apps_
+_Restricts access to the [BallotFunctions](https://github.com/ProjectEniko/eniko/wiki/BallotFunctions) and [BallotDeployer](https://github.com/ProjectEniko/eniko/wiki/BallotDeployer) Eniko Apps_
 
 
 ### Constructor
