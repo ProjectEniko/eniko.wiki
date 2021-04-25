@@ -23,4 +23,4 @@ _Restricts access to the [BallotFunctions](https://github.com/ProjectEniko/eniko
 
 ### Setters
 
-#### `deployBallot() → contract Ballot ballot_` (external)
+#### `deployBallot() → contract Ballot ballot_` (external) (limitedAccess)
