@@ -4,15 +4,15 @@ _A contract defining a specific ballot of Eniko_
 |Type|Access|Name|Description|Details|
 |:---|:-----|:---|:----------|:------|
 |_**address payable**_|public|_eniko_|The root eniko contract to which this ballot belongs.||
-|_**string**_|public|_title_|The author of the ballot.||
-|_**address[]**_|public|_coAuthors_|Others who have contributed to this consequence.||
-|_**address**_|public|_parent_|The address of the consequence or purpose from which this consequence is derived.||
-|_**[Alexandria.ConsequenceType](https://github.com/ProjectEniko/eniko/wiki/Alexandria)**_|public|_consequenceType_|The scope of the consequence.||
-|_**address[]**_|public|_children_|An array of all consequences which have been derived from this consequence.||
-|_**address**_|public|_inheritor_|The address which will inherit this consequence if the author disappears.||
-|_**uint**_|public|_missedBallotCount_|The number of ballots that this consequence has failed to take action on.||
-|_**[Alexandria.ConsequenceVersion[]](https://github.com/ProjectEniko/eniko/wiki/Alexandria)**_|private|_versions_|An array of versions of the consequence in submission order.||
-|_**[Approval[]](https://github.com/ProjectEniko/eniko/wiki/Consequence)**_|private|_pendingApprovals_|The approvals which are currently pending via this consequence.||
+|_**string**_|public|_title_|The title of this ballot.||
+|_**string**_|public|_details_|A description of this ballot.||
+|_**uint**_|public|_enikoApp_|The Eniko App which this ballot proposes to replace. 0 if the ballot does not propose to replace an Eniko App.||
+|_**address**_|public|_proposer_|The address which proposed this ballot.||
+|_**uint**_|public|_closeTime_|The time at which this ballot will close.||
+|_**bool**_|public|_ballotOpen_|A flag to determine whether this ballot is open or not.||
+|_**mapping(address => uint)**_|public|_authorVoteCount_|he number of votes (consequences) each author has, used to weight their votes.||
+|_**address[]**_|public|_voteOptions_|An array of the real voting options, including abstention.||
+|_**mapping(address => [Alexandria.VoterDetails](https://github.com/ProjectEniko/eniko/wiki/Alexandria))**_|private|_voteTree_|A tree including all voters and their selected vote.||
 
 ## Method Summary ##
 
@@ -21,7 +21,7 @@ _A contract defining a specific ballot of Eniko_
 
 
 #### `limitedAccess()`
-_Restricts access to the ConsequenceFunctions and ConsequenceDeployer Eniko Apps_
+_Restricts access to the BallotFunctions and BallotDeployer Eniko Apps_
 
 
 ### Constructor
@@ -39,109 +39,61 @@ _Restricts access to the ConsequenceFunctions and ConsequenceDeployer Eniko Apps
 ### Getters
 
 
-#### `getCoAuthors() → address[] coauthors_` (external)
+#### `getVoteOptions() → address[] voteOptions_` (external)
 
 
 
 
 
-#### `getCoAuthorsCount() → uint256 count_` (external)
+#### `getVoteOptionsCount() → uint256 count_` (external)
 
 
 
 
 
-#### `getChildren() → address[] children_` (external)
+#### `getNodeChoice(address node_) → address choice_` (external)
 
 
 
 
 
-#### `getChildrenCount() → uint256 count_` (external)
+#### `getNodeFollowers(address node_) → address[] followers_` (external)
 
 
 
 
 
-#### `getVersionCount() → uint256 versionCount_` (external)
+#### `getNodeFollowersCount(address node_) → uint256 count_` (external)
 
 
 
 
 
-#### `getTitle(uint256 version_) → string title_` (external)
+#### `getNodeFollower(address node_, uint256 index_) → address follower_` (external)
 
 
 
 
 
-#### `getContent(uint256 version_) → string content_` (external)
+#### `getNodeTitle(address node_) → bytes32 title_` (external)
 
 
 
 
 
-#### `getPendingApprovers(uint256 version_) → address[] pendingApprovers_` (external)
+#### `getNodeExists(address node_) → bool exists_` (external)
 
 
 
 
 
-#### `getPendingApproverCount(uint256 version_) → uint256 approverCount_` (external)
+#### `getNodeVoteCount(address node_) → uint256 voteCount_` (external)
 
 
 
 
 
-#### `getPendingApprover(uint256 version_, uint256 index_) → address approver_` (external)
-
-
-
-
-
-#### `getDecryptionKey(uint256 version_, address address_) → bytes32 encryptedKey_` (external)
-
-
-
-
-
-#### `getVersionAuthor(uint256 version_) → address coauthor_` (external)
-
-
-
-
-
-#### `getOriginalApproverCount(uint256 version_) → uint256 count_` (external)
-
-
-
-
-
-#### `isRejected(uint256 version_) → bool rejected_` (external)
-
-
-
-
-
-#### `getPendingApprovalsCount() → uint256 count_` (external)
-
-
-
-
-
-#### `getPendingApprovalConsequence(uint256 index_) → address consequence_` (external)
-
-
-
-
-
-#### `getPendingApprovalVersion(uint256 index_) → uint256 version_` (external)
-
-
-
-
-
-#### `getPendingApprovalTimestamp(uint256 i_) → uint256 timestamp_` (external)
+#### `getNodeTookAction(address node_) → bool tookAction_` (external)
 
 
 ### Setters
@@ -153,148 +105,124 @@ _Restricts access to the ConsequenceFunctions and ConsequenceDeployer Eniko Apps
 
 
 
-#### `setAuthor(address author_)` (external) (limitedAccess)
+#### `setTitle(string title_)` (external) (limitedAccess)
 
 
 
 
 
-#### `addCoAuthor(address coauthor_)` (external) (limitedAccess)
+#### `setDetails(string details_)` (external) (limitedAccess)
 
 
 
 
 
-#### `removeCoAuthor(address coauthor_)` (external) (limitedAccess)
+#### `setEnikoApp(uint256 enikoApp_)` (external) (limitedAccess)
 
 
 
 
 
-#### `setParent(address parent_)` (external) (limitedAccess)
+#### `setProposer(address proposer_)` (external) (limitedAccess)
 
 
 
 
 
-#### `setType(enum Alexandria.ConsequenceType type_)` (external) (limitedAccess)
+#### `setCloseTime(uint256 closeTime_)` (external) (limitedAccess)
 
 
 
 
 
-#### `addChild(address consequence_)` (external) (limitedAccess)
+#### `setBallotOpen(bool ballotOpen_)` (external) (limitedAccess)
 
 
 
 
 
-#### `removeChild(address consequence_)` (external) (limitedAccess)
+#### `setAuthorVoteCount(address author_, uint256 count_)` (external) (limitedAccess)
 
 
 
 
 
-#### `setInheritor(address inheritor_)` (external) (limitedAccess)
+#### `incrementAuthorVoteCount(address author_)` (external) (limitedAccess)
 
 
 
 
 
-#### `setMissedBallotCount(uint256 count_)` (external) (limitedAccess)
+#### `decrementAuthorVoteCount(address author_)` (external) (limitedAccess)
 
 
 
 
 
-#### `incrementMissedBallotCount()` (external) (limitedAccess)
+#### `addVoteOption(address option_)` (external) (limitedAccess)
 
 
 
 
 
-#### `decrementMissedBallotCount()` (external) (limitedAccess)
+#### `removeVoteOption(address option_)` (external) (limitedAccess)
 
 
 
 
 
-#### `addVersion(string title_, string content_, address coauthor_, bool rejected_) → uint256 versionNumber_` (external) (limitedAccess)
+#### `addVoteTreeNode(address node_, bytes32 title_, address[] followers_, address choice_, bool exists_, uint256 voteCount_, bool tookAction_)` (external) (limitedAccess)
 
 
 
 
 
-#### `setTitle(uint256 version_, string title_)` (external) (limitedAccess)
+#### `setNodeChoice(address node_, address choice_)` (external) (limitedAccess)
 
 
 
 
 
-#### `setContent(uint256 version_, string content_)` (external) (limitedAccess)
+#### `addNodeFollower(address node_, address follower_)` (external) (limitedAccess)
 
 
 
 
 
-#### `addPendingApprover(uint256 version_, address approver_)` (external) (limitedAccess)
+#### `removeNodeFollower(address node_, address follower_)` (external) (limitedAccess)
 
 
 
 
 
-#### `removePendingApprover(uint256 version_, address approver_)` (external) (limitedAccess)
+#### `setNodeTitle(address node_, bytes32 title_)` (external) (limitedAccess)
 
 
 
 
 
-#### `setDecryptionKey(uint256 version_, address address_, bytes32 encryptedKey_)` (external) (limitedAccess)
+#### `setNodeExists(address node_, bool exists_)` (external) (limitedAccess)
 
 
 
 
 
-#### `setVersionAuthor(uint256 version_, address author_)` (external) (limitedAccess)
+#### `setNodeVoteCount(address node_, uint256 voteCount_)` (external) (limitedAccess)
 
 
 
 
 
-#### `setOriginalApproverCount(uint256 version_, uint256 count_)` (external) (limitedAccess)
+#### `incrementNodeVoteCount(address node_)` (external) (limitedAccess)
 
 
 
 
 
-#### `setRejected(uint256 version_, bool rejected_)` (external) (limitedAccess)
+#### `decrementNodeVoteCount(address node_)` (external) (limitedAccess)
 
 
 
 
 
-#### `addNewConsequenceToApprove(address consequence_, uint256 version_, uint256 timestamp_)` (external) (limitedAccess)
-
-
-
-
-
-#### `removeConsequenceToApprove(address consequence_, uint256 version_)` (external) (limitedAccess)
-
-
-
-
-
-#### `setPendingApprovalConsequence(uint256 index_, address consequence_)` (external) (limitedAccess)
-
-
-
-
-
-#### `setPendingApprovalVersion(uint256 index_, uint256 version_)` (external) (limitedAccess)
-
-
-
-
-
-#### `setPendingApprovalTimestamp(uint256 index_, uint256 timestamp_)` (external) (limitedAccess)
+#### `setNodeTookAction(address node_, bool tookAction_)` (external) (limitedAccess)
