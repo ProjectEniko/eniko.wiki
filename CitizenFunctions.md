@@ -1,6 +1,7 @@
 _A contract used to create, amend and read details about citizens of Eniko_
 
 ## Method Summary ##
+_Inherits [EnikoApp](https://github.com/ProjectEniko/eniko/wiki/EnikoApp)._
 
 ### Constructor
 
