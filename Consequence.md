@@ -22,7 +22,7 @@ _A contract defining a specific consequence of the purpose of Eniko_
 
 
 #### `limitedAccess()`
-_Restricts access to the ConsequenceFunctions and ConsequenceDeployer Eniko Apps_
+_Restricts access to the [ConsequenceFunctions](https://github.com/ProjectEniko/eniko/wiki/ConsequenceFunctions) and [ConsequenceDeployer](https://github.com/ProjectEniko/eniko/wiki/ConsequenceDeployer) Eniko Apps_
 
 
 ### Constructor
