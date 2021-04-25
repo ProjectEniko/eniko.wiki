@@ -1,7 +1,7 @@
 _An Eniko App used to deploy new ballots_
 
 ## Method Summary ##
-_Inherits [EnikoApp](https://github.com/ProjectEniko/eniko/wiki/EnikoApp).
+_Inherits [EnikoApp](https://github.com/ProjectEniko/eniko/wiki/EnikoApp)._
 
 ### Modifiers
 
