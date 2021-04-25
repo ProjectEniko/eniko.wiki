@@ -9,7 +9,7 @@ _A contract which contains details of various citizens of Eniko_
 
 
 ## Method Summary ##
-
+_Inherits [EnikoApp](https://github.com/ProjectEniko/eniko/wiki/EnikoApp)._
 
 ### Modifiers
 
