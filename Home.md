@@ -26,14 +26,12 @@ Every citizen of the world is a citizen of Eniko. To be a part of Eniko there ar
 <li>Evolve Eniko’s purpose by editing it and adding consequences</li>
 <li>Become an author by adding public consequences</li>
 <li>Add private consequences, specifically relevant to you or your groups</li>
-<li>Propose topics to be discussed in summits</li>
 </ul>
 <p>&nbsp;</p> 
 <i>Authors can:</i><br>
 <ul>
 <li>Approve or reject new or edited consequences of Eniko’s purpose</li>
 <li>Vote in ballots</li>
-<li>Take part in and, if randomly selected, chair summits to determine the future of Eniko</li>
 <li>Appoint a successor</li>
 </ul>
 <p>&nbsp;</p>
